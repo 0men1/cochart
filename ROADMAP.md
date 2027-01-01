@@ -26,7 +26,8 @@ with no signup and no walls. Contributions toward any of this are welcome — se
   machine, room persistence, market-data batching/caching, parsing, geometry),
   run on every PR via GitHub Actions.
 - **Open-sourced charting engine** — the renderer now lives in the standalone
-  [`cochart-charts`](https://github.com/0men1/cochart-charts) package.
+  [`cochart-charts`](https://github.com/0men1/cochart-charts) package, including
+  all drawing definitions.
 
 ## Planned
 
@@ -36,7 +37,3 @@ with no signup and no walls. Contributions toward any of this are welcome — se
   *never* a wall on the core experience (the Excalidraw+ model).
 - **More drawing tools** — keep expanding the toolset (the drawing manager itself
   has shipped).
-- **Improved drawing engine** — continue extending
-  [`cochart-charts`](https://github.com/0men1/cochart-charts):
-  - Move all drawing definitions out of the app and into `cochart-charts`, so
-    they live with the rendering engine rather than in the app.

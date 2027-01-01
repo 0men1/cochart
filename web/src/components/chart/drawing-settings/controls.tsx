@@ -1,14 +1,18 @@
 'use client';
 
+import {
+  DrawingOptionKey,
+  DrawingLineStyle,
+  EditableOption,
+  BaseDrawing,
+  fibLevelColor,
+} from 'cochart-charts';
 import React from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 import { Input } from '../../ui/input';
 import { Checkbox } from '../../ui/checkbox';
 import { Button } from '../../ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../ui/select';
-import { DrawingOptionKey, DrawingLineStyle, EditableOption } from '@/core/chart/drawings/types';
-import { BaseDrawing } from '@/core/chart/drawings/primitives/BaseDrawing';
-import { fibLevelColor } from '@/core/chart/drawings/primitives/FibonacciRetracement';
 
 export interface ControlProps {
   option: EditableOption;

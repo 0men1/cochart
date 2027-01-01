@@ -1,14 +1,19 @@
-import { BaseDrawing } from "@/core/chart/drawings/primitives/BaseDrawing";
 import { logger } from "@cochart/protocol";
-import { restoreDrawing } from "@/core/chart/drawings/registry";
-import { DrawingOperation, SerializedDrawing } from "@/core/chart/drawings/types";
-import { Point } from "@/core/chart/types";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { getDrawings, setDrawings } from "@/lib/indexdb";
-import { MouseEventParams, Coordinate } from "cochart-charts";
+import {
+  MouseEventParams,
+  Coordinate,
+  BaseDrawing,
+  restoreDrawing,
+  DrawingOperation,
+  SerializedDrawing,
+  DrawingPoint,
+  pixelNudgeDeltas,
+  shiftPoints,
+  setSelectedDrawingAccessor,
+} from "cochart-charts";
 import { setCursor, type CursorType } from "@/core/chart/cursor";
-import { pixelNudgeDeltas, shiftPoints } from "@/core/chart/drawings/clipboard";
-import { setSelectedDrawingAccessor } from "@/core/chart/drawings/selectionPriority";
 import { randomUUID } from "@/lib/utils";
 import { useChartStore, suppressHistory } from "@/stores/useChartStore";
 import { useShallow } from "zustand/react/shallow";
@@ -56,7 +61,7 @@ export function useChartDrawings() {
 
   const sendDrag = useMemo(
     () =>
-      throttle((drawingId: string, points: Point[]) => {
+      throttle((drawingId: string, points: DrawingPoint[]) => {
         useCollabStore.getState().broadcastDrawingDrag(drawingId, points);
       }, DRAG_THROTTLE_MS),
     [],

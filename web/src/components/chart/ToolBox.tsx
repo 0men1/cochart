@@ -1,7 +1,7 @@
+import { DrawingType } from "cochart-charts";
 import { Button } from "../ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useChartStore } from "@/stores/useChartStore";
-import { DrawingType } from "@/core/chart/types";
 import { DRAWING_TYPE_META } from "./drawingMeta";
 
 function Toolbox() {

@@ -1,3 +1,4 @@
+import { DrawingPoint } from "cochart-charts";
 import { CollabSocket } from "@/core/chart/collaboration/collabSocket";
 import { ConnectionStatus } from "@/core/chart/market-data/types";
 import { create } from "zustand";
@@ -5,7 +6,6 @@ import { useChartStore } from "./useChartStore";
 import { useIdentityStore } from "./useIdentityStore";
 import { useChatStore } from "./useChatStore";
 import { CollabAction, PresenceUser } from "./types";
-import { Point } from "@/core/chart/types";
 import { logger } from "@cochart/protocol";
 
 export interface PeerCursor {
@@ -32,7 +32,7 @@ interface CollabState {
   toggleCollabWindow: (isOpen: boolean) => void;
   broadcastPresence: () => void;
   broadcastCursor: (time: number, price: number, hidden?: boolean) => void;
-  broadcastDrawingDrag: (drawingId: string, points: Point[]) => void;
+  broadcastDrawingDrag: (drawingId: string, points: DrawingPoint[]) => void;
 }
 
 export const useCollabStore = create<CollabState>((set, get) => ({
@@ -236,7 +236,7 @@ export const useCollabStore = create<CollabState>((set, get) => ({
       payload: { userId: identity.userId, time, price, hidden },
     });
   },
-  broadcastDrawingDrag: (drawingId: string, points: Point[]) => {
+  broadcastDrawingDrag: (drawingId: string, points: DrawingPoint[]) => {
     const socket = get().socket;
     if (!socket) return;
     const identity = useIdentityStore.getState().identity;

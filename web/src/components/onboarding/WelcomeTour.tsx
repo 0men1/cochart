@@ -1,5 +1,6 @@
 'use client';
 
+import { DrawingType } from 'cochart-charts';
 import { useEffect, useMemo, useState } from 'react';
 import {
   TrendingUp,
@@ -20,7 +21,6 @@ import { useUIStore } from '@/stores/useUIStore';
 import { useChartStore } from '@/stores/useChartStore';
 import { cn } from '@/lib/utils';
 import { DRAWING_TYPE_META } from '@/components/chart/drawingMeta';
-import { DrawingType } from '@/core/chart/types';
 import { INDICATOR_META, INDICATOR_ORDER } from '@/core/chart/indicators/registry';
 
 interface WelcomeTourProps {

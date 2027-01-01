@@ -1,8 +1,7 @@
 import { useEffect, useMemo } from "react";
-import { MouseEventParams } from "cochart-charts";
+import { MouseEventParams, coordinateToTimeExtrapolated } from "cochart-charts";
 import { useChartStore } from "@/stores/useChartStore";
 import { useCollabStore } from "@/stores/useCollabStore";
-import { coordinateToTimeExtrapolated } from "@/core/chart/interval";
 import { throttle } from "@/lib/throttle";
 import { logger } from "@cochart/protocol";
 

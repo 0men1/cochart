@@ -11,6 +11,7 @@ import {
   ISeriesApi,
   LineWidth,
   SeriesType,
+  setActiveIntervalSeconds,
 } from "cochart-charts";
 import { ThemeConfig } from "@/constants/theme";
 import { ChartSettings } from "@/stores/types";
@@ -20,7 +21,6 @@ import { fetchHistoricalCandles } from "@/core/chart/market-data/historical-data
 import { useChartStore } from "@/stores/useChartStore";
 import { useShallow } from "zustand/react/shallow";
 import { IntervalKey } from "@/core/chart/market-data/types";
-import { setActiveIntervalSeconds } from "@/core/chart/interval";
 import { setCandleData } from "@/core/chart/indicators/candleData";
 import { throttle } from "@/lib/throttle";
 

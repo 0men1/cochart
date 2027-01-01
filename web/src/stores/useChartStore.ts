@@ -1,18 +1,28 @@
-import { SerializedDrawing } from "@/core/chart/drawings/types";
 import { logger } from "@cochart/protocol";
 import { CollabAction, ChartSettings, Product } from "./types";
 import { ConnectionState, ConnectionStatus, IntervalKey } from "@/core/chart/market-data/types";
-import { CrosshairMode, LineStyle, IChartApi, ISeriesApi, SeriesType } from "cochart-charts";
+import {
+  CrosshairMode,
+  LineStyle,
+  IChartApi,
+  ISeriesApi,
+  SeriesType,
+  SerializedDrawing,
+  BaseDrawing,
+  restoreDrawing,
+  pixelNudgeDeltas,
+  shiftPoints,
+  DrawingType,
+  DrawingPoint,
+  DrawingHandler,
+  createDrawingHandler,
+} from "cochart-charts";
 import { create } from "zustand";
 import { immer } from "zustand/middleware/immer";
 import { persist, createJSONStorage } from "zustand/middleware";
-import { BaseDrawing } from "@/core/chart/drawings/primitives/BaseDrawing";
 import { useCollabStore } from "./useCollabStore";
-import { restoreDrawing } from "@/core/chart/drawings/registry";
-import { pixelNudgeDeltas, shiftPoints } from "@/core/chart/drawings/clipboard";
 import { enableMapSet, setAutoFreeze, Draft } from "immer";
-import { DrawingType, Point } from "@/core/chart/types";
-import { BaseDrawingHandler, DrawingHandlerFactory } from "@/core/chart/drawings/DrawingHandlerFactory";
+import { getLastDrawingOptions } from "@/core/chart/drawings/drawingDefaults";
 import { deepMerge } from "./mergeSettings";
 import { IndicatorConfig, IndicatorParams, IndicatorStyle, IndicatorType } from "@/core/chart/indicators/types";
 import { INDICATOR_META, nextIndicatorColor } from "@/core/chart/indicators/registry";
@@ -27,7 +37,7 @@ interface DataState {
 
 interface ToolState {
   activeTool: DrawingType | null,
-  activeHandler: BaseDrawingHandler | null,
+  activeHandler: DrawingHandler | null,
 }
 
 export const defaultSettings: ChartSettings = {
@@ -121,7 +131,7 @@ interface ChartState {
   selectOnly: (drawingId: string) => void;
   deselectDrawing: () => void;
   modifyDrawing: (newDrawing: BaseDrawing) => void;
-  startTool: (tool: DrawingType, handler: BaseDrawingHandler | null) => void;
+  startTool: (tool: DrawingType, handler: DrawingHandler | null) => void;
   activateTool: (tool: DrawingType) => void;
   cancelTool: () => void;
   undo: () => void;
@@ -132,7 +142,7 @@ interface ChartState {
   syncAddDrawing: (drawings: SerializedDrawing) => void;
   syncDeleteDrawing: (drawingId: string) => void;
   syncModifyDrawing: (drawing: SerializedDrawing) => void;
-  applyPeerDrag: (drawingId: string, points: Point[]) => void;
+  applyPeerDrag: (drawingId: string, points: DrawingPoint[]) => void;
   addIndicator: (type: IndicatorType) => void;
   removeIndicator: (id: string) => void;
   toggleIndicator: (id: string, enabled: boolean) => void;
@@ -410,7 +420,7 @@ export const useChartStore = create<ChartState>()(
       // store update avoids per-frame React churn / IndexedDB writes for this
       // ephemeral, high-frequency signal. The committing MODIFY_DRAWING is what
       // updates the authoritative store state.
-      applyPeerDrag: (drawingId: string, points: Point[]) => {
+      applyPeerDrag: (drawingId: string, points: DrawingPoint[]) => {
         const drawing = useChartStore.getState().drawings.collection.get(drawingId);
         if (drawing) drawing.syncFrom(points, drawing.options);
       },
@@ -585,7 +595,7 @@ export const useChartStore = create<ChartState>()(
         if (s.tools.activeTool === tool) { s.cancelTool(); return; }
         if (s.tools.activeHandler) s.cancelTool();
         try {
-          const handler = new DrawingHandlerFactory(s.chartApi, s.seriesApi).createHandler(tool);
+          const handler = createDrawingHandler(s.chartApi, s.seriesApi, tool, getLastDrawingOptions(tool));
           if (handler) s.startTool(tool, handler);
         } catch (e) {
           logger.error("failed to activate tool: ", e);

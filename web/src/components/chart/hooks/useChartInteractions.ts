@@ -1,10 +1,8 @@
 "use client"
 import { useCallback, useEffect } from "react";
-import { CrosshairMode } from "cochart-charts";
+import { CrosshairMode, DrawingType, isSnapEnabled, setSnapEnabled } from "cochart-charts";
 import { useUIStore } from "@/stores/useUIStore";
 import { useChartStore } from "@/stores/useChartStore";
-import { DrawingType } from "@/core/chart/types";
-import { isSnapEnabled, setSnapEnabled } from "@/core/chart/snap";
 
 export function useChartInteraction() {
   const { toggleTickerSearch } = useUIStore();

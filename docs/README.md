@@ -52,9 +52,8 @@ development `npm run dev` runs both together (web on :3000, server on :4000).
 - `web/src/components/chart/` — chart UI and hooks (`useCandleChart`,
   `useChartDrawings`, `useChartInteractions`), plus collaboration UI (chat,
   presence, indicator/drawing managers).
-- `web/src/core/chart/drawings/` — non-React drawing primitives (trendline, ray,
-  rectangle, triangle, Fibonacci, text label, horizontal/vertical line) and
-  geometry helpers.
+- `web/src/core/chart/drawings/` — remembers the last-used style per drawing type.
+  The drawings themselves live in `cochart-charts` (see below).
 - `web/src/core/chart/indicators/` — indicator definitions and registry (SMA, EMA,
   VWAP, RSI, MACD, volume).
 - `web/src/stores/` — Zustand stores for chart, collaboration, chat, UI, and identity.
@@ -63,4 +62,6 @@ development `npm run dev` runs both together (web on :3000, server on :4000).
 
 Charts are rendered by [`cochart-charts`](https://github.com/0men1/cochart-charts),
 a separately-maintained fork of TradingView Lightweight Charts™, consumed as an
-npm dependency. See [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md).
+npm dependency. It also owns the drawing tools: the shapes, hit testing, dragging,
+click-to-place and candle snapping. The app keeps drawing state, undo/redo,
+persistence, collaboration and the settings UI. See [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md).

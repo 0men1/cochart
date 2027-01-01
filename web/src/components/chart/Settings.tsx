@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { SlidersHorizontal, Grid3x3, ChartCandlestick, Crosshair, Moon, Sun, Keyboard } from 'lucide-react';
-import { CrosshairMode, LineStyle } from 'cochart-charts';
-import { DrawingType } from '@/core/chart/types';
+import { CrosshairMode, LineStyle, DrawingType } from 'cochart-charts';
 import { DRAWING_TYPE_META } from './drawingMeta';
 import { Button } from "../ui/button";
 import { Checkbox } from "../ui/checkbox";

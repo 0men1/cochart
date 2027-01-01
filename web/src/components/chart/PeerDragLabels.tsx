@@ -1,11 +1,11 @@
 'use client'
 
+import { timeToCoordinateExtrapolated } from 'cochart-charts';
 import { useEffect, useMemo, useRef } from 'react';
 import { Move } from 'lucide-react';
 import type { Time } from 'cochart-charts';
 import { useCollabStore } from '@/stores/useCollabStore';
 import { useChartStore } from '@/stores/useChartStore';
-import { timeToCoordinateExtrapolated } from '@/core/chart/interval';
 import type { PresenceUser } from '@/stores/types';
 
 /**

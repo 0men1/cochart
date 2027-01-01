@@ -1,5 +1,6 @@
 'use client'
 
+import { DrawingType } from 'cochart-charts';
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -7,7 +8,6 @@ import { Settings, Trash } from 'lucide-react';
 import { useChartStore } from '@/stores/useChartStore';
 import { useShallow } from 'zustand/react/shallow';
 import { rememberDrawingOptions } from '@/core/chart/drawings/drawingDefaults';
-import { DrawingType } from '@/core/chart/types';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useUIStore } from '@/stores/useUIStore';
 
