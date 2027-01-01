@@ -1,11 +1,10 @@
 'use client';
 
+import { BaseDrawing, DrawingType } from 'cochart-charts';
 import { Eye, EyeOff, Lock, LockOpen, Trash2, X } from 'lucide-react';
 import { Button } from '../ui/button';
 import { useUIStore } from '@/stores/useUIStore';
 import { useChartStore } from '@/stores/useChartStore';
-import { BaseDrawing } from '@/core/chart/drawings/primitives/BaseDrawing';
-import { DrawingType } from '@/core/chart/types';
 import { DRAWING_TYPE_META } from './drawingMeta';
 import { logger } from '@cochart/protocol';
 

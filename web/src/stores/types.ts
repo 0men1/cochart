@@ -1,5 +1,4 @@
-import { CrosshairMode, LineStyle } from "cochart-charts";
-import { DrawingType } from "@/core/chart/types";
+import { CrosshairMode, LineStyle, DrawingType } from "cochart-charts";
 
 export interface GridLineSettings {
   visible: boolean;

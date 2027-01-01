@@ -1,13 +1,12 @@
 'use client';
 
+import { DrawingType, EditableOption } from 'cochart-charts';
 import { useEffect, useState } from 'react';
 import { Modal, ModalClose } from '../ui/modal';
 import { Button } from '../ui/button';
 import { Label } from '../ui/label';
 import { useUIStore } from '@/stores/useUIStore';
 import { useChartStore } from '@/stores/useChartStore';
-import { DrawingType } from '@/core/chart/types';
-import { EditableOption } from '@/core/chart/drawings/types';
 import { CONTROL_BY_KEY } from './drawing-settings/controls';
 import { DRAWING_TYPE_META } from './drawingMeta';
 

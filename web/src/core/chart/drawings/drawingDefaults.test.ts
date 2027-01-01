@@ -1,5 +1,5 @@
+import { DrawingType } from "cochart-charts";
 import { describe, it, expect, beforeEach } from "vitest";
-import { DrawingType } from "@/core/chart/types";
 import {
   getLastDrawingOptions,
   rememberDrawingOptions,

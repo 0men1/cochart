@@ -1,6 +1,5 @@
-import { BaseDrawing } from "@/core/chart/drawings/primitives/BaseDrawing";
+import { BaseDrawing, SerializedDrawing } from "cochart-charts";
 import { logger } from "@cochart/protocol";
-import { SerializedDrawing } from "@/core/chart/drawings/types";
 
 const DATABASE_NAME = "COCHART";
 const DATABASE_VERSION = 2;

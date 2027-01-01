@@ -1,3 +1,4 @@
+import { DrawingType } from "cochart-charts";
 import {
   MoveDiagonal,
   MoveUp,
@@ -9,7 +10,6 @@ import {
   Type,
   type LucideIcon,
 } from "lucide-react";
-import { DrawingType } from "@/core/chart/types";
 
 // Single source of truth for a drawing type's human-readable label and icon,
 // shared by the tool palette (ToolBox), the settings modal, and the drawing
